@@ -873,7 +873,7 @@ function loadProductRemainsData(retailData){
     if (productID == null || productID == '') return;
 	
     zip.workerScriptsPath = '/js/';
-    zip.createReader(new zip.HttpReader('/industry/'+realm+'/product_remains_trends/'+productID+'.json.zip'), function(reader) {
+    zip.createReader(new zip.HttpReader('/remain_trends/'+realm+'/'+productID+'.json.zip'), function(reader) {
         // get all entries from the zip
         reader.getEntries(function(entries) {
             if (entries.length > 0) {
