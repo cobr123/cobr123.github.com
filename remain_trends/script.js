@@ -666,7 +666,7 @@ function loadData() {
     updateUrl();
 
     zip.workerScriptsPath = '/js/';
-    zip.createReader(new zip.HttpReader('/industry/'+realm+'/product_remains_trends/'+productID+'.json.zip'), function(reader) {
+    zip.createReader(new zip.HttpReader('/remain_trends/'+realm+'/'+productID+'.json.zip'), function(reader) {
         // get all entries from the zip
         reader.getEntries(function(entries) {
             if (entries.length > 0) {
@@ -823,7 +823,7 @@ function fillUpdateDate() {
     if (realm == null || realm == '') return;
     var prefix = (getLocale() == 'en') ? 'updated' : 'обновлено';
 
-    $.getJSON('/industry/'+realm+'/product_remains_trends/updateDate.json', function (data) {
+    $.getJSON('/remain_trends/'+realm+'/updateDate.json', function (data) {
         $('#update_date').text(prefix+': ' + data.d); 	// replace all existing content
     });
 }
